@@ -1,0 +1,114 @@
+.notifs-page {
+  max-width: 600px;
+  width: 100%;
+  padding: 24px 16px 60px;
+  margin: 0 auto;
+}
+
+.notifs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.notifs-header h2 { font-size: 20px; font-weight: 700; }
+.notifs-mark-all {
+  background: none; border: none; cursor: pointer;
+  color: var(--accent-blue); font-size: 14px; font-weight: 600; font-family: inherit;
+}
+
+.notifs-section-label { font-size: 15px; font-weight: 700; margin: 16px 0 8px; }
+
+/* Empty state */
+.notifs-empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; padding: 80px 20px;
+  color: var(--text-muted); text-align: center;
+}
+.notifs-empty h3 { font-size: 20px; font-weight: 700; color: var(--text-primary); }
+.notifs-empty p  { font-size: 14px; }
+
+/* Avatar link */
+.notif-avatar-link { display: block; flex-shrink: 0; }
+
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.15s;
+  position: relative;
+  animation: fadeSlideIn 0.3s ease;
+}
+.notif-item:hover { background: var(--bg-hover); }
+.notif-item.notif-unread { background: rgba(0, 149, 246, 0.06); }
+
+.notif-icon-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 50px;
+  width: 22px;
+  height: 22px;
+  background: var(--bg-card);
+  border: 2px solid var(--bg-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+.notif-icon-badge svg { width: 12px; height: 12px; }
+
+.notif-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+}
+
+.notif-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  min-width: 0;
+}
+.notif-username {
+  font-weight: 700;
+}
+.notif-time {
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.notif-follow-btn {
+  background: var(--accent-blue);
+  border: none; border-radius: 8px;
+  color: white; font-size: 13px; font-weight: 700;
+  padding: 6px 16px; cursor: pointer;
+  font-family: inherit; flex-shrink: 0; transition: background 0.2s;
+}
+.notif-follow-btn:hover { background: var(--accent-blue-hover); }
+.notif-follow-btn--following {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.notif-username { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.notif-username:hover { text-decoration: underline; }
+
+.notif-post-thumb {
+  width: 44px; height: 44px;
+  border-radius: 4px; object-fit: cover;
+  background: var(--bg-elevated); flex-shrink: 0;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

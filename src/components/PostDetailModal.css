@@ -1,0 +1,146 @@
+/* ── Post Detail Modal ────────────────────────── */
+
+.pdm-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9500;
+  display: flex; align-items: center; justify-content: center;
+  animation: pdmFade 0.15s ease;
+}
+@keyframes pdmFade { from { opacity: 0; } to { opacity: 1; } }
+
+.pdm-close {
+  position: fixed; top: 20px; right: 20px;
+  background: none; border: none; cursor: pointer;
+  z-index: 9501; padding: 6px;
+}
+
+.pdm-modal {
+  display: flex;
+  width: 90vw; max-width: 980px;
+  height: min(90vh, 800px);
+  background: var(--bg-card);
+  border-radius: 4px;
+  overflow: hidden;
+  animation: pdmSlide 0.2s ease;
+  border: 1px solid var(--border-color);
+}
+@keyframes pdmSlide {
+  from { transform: scale(0.94); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Left: media */
+.pdm-media {
+  flex: 1;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.pdm-media__content {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+
+/* Right: info */
+.pdm-right {
+  width: 360px; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Header */
+.pdm-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+.pdm-user {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--text-primary);
+}
+.pdm-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0; background: var(--bg-elevated);
+}
+.pdm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pdm-username { font-size: 14px; font-weight: 700; }
+.pdm-location { font-size: 12px; color: var(--text-muted); }
+.pdm-more {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); padding: 4px;
+}
+
+/* Comments list */
+.pdm-comments {
+  flex: 1; overflow-y: auto; padding: 8px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.pdm-comment-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 16px; position: relative;
+}
+.pdm-comment-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0; background: var(--bg-elevated);
+}
+.pdm-comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.pdm-comment-body { flex: 1; font-size: 14px; line-height: 1.5; }
+.pdm-comment-user { font-weight: 700; }
+.pdm-comment-time { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.pdm-comment-like-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); padding: 2px; opacity: 0;
+  transition: opacity 0.15s;
+}
+.pdm-comment-item:hover .pdm-comment-like-btn { opacity: 1; }
+
+/* Action bar */
+.pdm-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border-color);
+}
+.pdm-actions__left { display: flex; gap: 4px; }
+.pdm-action-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-primary); padding: 6px;
+  display: flex; align-items: center;
+  transition: transform 0.15s;
+}
+.pdm-action-btn:hover { transform: scale(1.12); }
+.pdm-action-btn--liked { animation: likePop 0.3s ease; }
+@keyframes likePop {
+  0%  { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100%{ transform: scale(1); }
+}
+
+.pdm-like-count { font-size: 14px; font-weight: 700; padding: 0 16px; }
+.pdm-post-time  { font-size: 11px; color: var(--text-muted); padding: 2px 16px 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+
+/* Add comment */
+.pdm-add-comment {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+}
+.pdm-comment-input {
+  flex: 1; background: none; border: none; outline: none;
+  font-size: 14px; color: var(--text-primary); font-family: inherit;
+}
+.pdm-comment-input::placeholder { color: var(--text-muted); }
+.pdm-post-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--accent-blue); font-weight: 700; font-size: 14px; font-family: inherit;
+}
+.pdm-post-btn:disabled { opacity: 0.5; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .pdm-modal { flex-direction: column; height: 95vh; width: 95vw; max-width: 500px; }
+  .pdm-media { height: 50%; }
+  .pdm-right { width: 100%; }
+}

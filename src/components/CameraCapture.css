@@ -1,0 +1,129 @@
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-modal {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  color: white;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-preview-container, .camera-result-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-controls {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20px;
+}
+
+.camera-shutter-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.camera-shutter-container p {
+  color: white;
+  font-size: 12px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.camera-shutter {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid white;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.camera-shutter:active {
+  transform: scale(0.9);
+}
+
+.camera-shutter.recording {
+  background: #ff3b30;
+  border-color: rgba(255, 255, 255, 0.5);
+  animation: pulse 1s infinite;
+}
+
+.camera-flip {
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.camera-result-actions {
+  position: absolute;
+  bottom: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.camera-retake, .camera-send {
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.camera-retake {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.camera-send {
+  background: white;
+  color: black;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}

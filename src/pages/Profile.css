@@ -1,0 +1,300 @@
+/* ── Mobile-First Instagram Style Profile ── */
+.profile-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark);
+}
+
+/* Header */
+.profile-mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  background: var(--bg-dark);
+  z-index: 20;
+}
+.pm-icon { color: var(--text-primary); cursor: pointer; }
+.pm-username-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.pm-lock { color: var(--text-primary); }
+.pm-dropdown-arrow { font-size: 10px; margin-top: 2px; }
+.pm-top-actions {
+  display: flex; gap: 16px; align-items: center;
+}
+
+/* Avatar and Stats inside .profile-info-grid */
+.profile-info-grid {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  gap: 20px;
+}
+.pi-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.pi-avatar-img {
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+.pi-avatar-img img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-dark);
+}
+.pi-avatar-img .default-avatar {
+  background: #333;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; border: 3px solid var(--bg-dark);
+}
+.pi-avatar-speech {
+  position: absolute;
+  top: -16px; left: -10px;
+  background: rgba(43,45,51,0.9);
+  padding: 6px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ccc;
+  white-space: nowrap;
+}
+.pi-avatar-plus {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 24px; height: 24px;
+  background: var(--accent-blue);
+  color: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--bg-dark);
+}
+
+.pi-stats-area {
+  flex: 1;
+  display: flex;
+  justify-content: space-evenly;
+  text-align: center;
+}
+.pi-stat {
+  display: flex; flex-direction: column;
+}
+.pi-stat-number { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+.pi-stat-label { font-size: 13px; color: var(--text-primary); margin-top: 2px; }
+
+/* Bio Section */
+.pi-bio-section {
+  padding: 0 16px;
+}
+.pi-fullName { font-weight: 600; font-size: 14px; }
+.pi-bio { font-size: 14px; margin-top: 4px; white-space: pre-wrap; line-height: 1.4; color: var(--text-primary); }
+
+/* Buttons */
+.pi-action-buttons {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+}
+.pi-btn {
+  flex: 1;
+  background: var(--bg-elevated);
+  border: none;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pi-btn-blue {
+  background: var(--accent-blue);
+  color: white;
+}
+.pi-icon-btn {
+  width: 36px;
+  background: var(--bg-elevated);
+  border: none;
+  color: var(--text-primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+/* Highlights */
+.pi-highlights {
+  display: flex;
+  gap: 20px;
+  padding: 0 16px 16px;
+  overflow-x: auto;
+}
+.pi-highlight-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.pi-highlight-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  padding: 3px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pi-highlight-circle img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+}
+.pi-highlight-new {
+  border-color: var(--text-primary);
+}
+.pi-highlight-item span {
+  font-size: 12px; font-weight: 500;
+}
+
+/* Tabs */
+.profile-tabs {
+  display: flex;
+  border-top: 1px solid var(--border-color);
+  margin-top: 8px;
+}
+.profile-tab {
+  flex: 1;
+  display: flex; justify-content: center; align-items: center;
+  padding: 12px 0;
+  background: transparent; border: none; cursor: pointer;
+  color: var(--text-muted);
+}
+.profile-tab.active {
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--text-primary);
+}
+
+.pi-avatar-wrap--has-story .pi-avatar-img {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.pi-avatar-img {
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  padding: 3px;
+  background: transparent;
+}
+
+.profile-tabs {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid var(--border-color);
+  margin-top: 8px;
+}
+
+.pt-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  gap: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.pt-item span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pt-item.active {
+  color: var(--text-primary);
+  border-top: 2px solid var(--text-primary);
+  margin-top: -1px;
+}
+
+/* Empty / Private states */
+.profile-empty-state, .profile-private-notice {
+  text-align: center;
+  padding: 60px 20px;
+}
+.profile-empty-state h2 { font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.profile-empty-state p { color: var(--text-muted); margin-bottom: 24px; }
+.pi-create-btn {
+  padding: 10px 24px; border: none; border-radius: 8px;
+  font-weight: 600; cursor: pointer;
+}
+
+.private-circle {
+  width: 80px; height: 80px;
+  border: 2px solid var(--text-primary);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+
+/* Grid */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.profile-grid-item {
+  aspect-ratio: 1;
+  position: relative; cursor: pointer;
+}
+.profile-grid-item img, .profile-grid-item video {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.video-badge {
+  position: absolute;
+  top: 6px; right: 6px; pointer-events: none;
+}
+
+/* Avatar View */
+.avatar-view-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-view-content {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #333;
+}
+
+.avatar-view-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.default-avatar-large {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 120px;
+  color: white;
+}

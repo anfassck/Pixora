@@ -1,0 +1,131 @@
+/* ── Story Modal ─────────────────────────────── */
+
+.story-modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  animation: stFadeIn 0.15s ease;
+}
+@keyframes stFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.story-modal {
+  background: #1a1a1a;
+  border-radius: 16px;
+  width: 400px;
+  max-width: 95vw;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: stSlideUp 0.2s ease;
+  position: relative;
+}
+@keyframes stSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.story-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 14px 16px;
+  border-bottom: 1px solid #363636;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f5f5;
+}
+.story-modal__back {
+  position: absolute; left: 16px;
+  background: none; border: none; cursor: pointer;
+  color: #f5f5f5; font-size: 22px; line-height: 1;
+}
+.story-modal__share {
+  position: absolute; right: 16px;
+  background: none; border: none; cursor: pointer;
+  color: #0095f6; font-weight: 700; font-size: 14px; font-family: inherit;
+}
+.story-modal__share:disabled { opacity: 0.5; }
+.story-modal__close {
+  position: fixed; top: 20px; right: 20px;
+  background: none; border: none; cursor: pointer;
+  color: white; z-index: 10000;
+}
+
+/* Choose */
+.story-choose {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 16px;
+  padding: 40px 24px;
+}
+.story-choose__icon { color: #737373; }
+.story-choose__text { font-size: 18px; font-weight: 300; color: #f5f5f5; }
+.story-choose__btns {
+  display: flex; flex-direction: column;
+  gap: 10px; width: 100%; max-width: 260px;
+}
+.story-choose__btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #0095f6; color: white;
+  border: none; border-radius: 8px;
+  padding: 10px 20px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit; width: 100%;
+  transition: background 0.2s;
+}
+.story-choose__btn:hover { background: #1877f2; }
+.story-choose__btn--sec {
+  background: transparent; border: 1.5px solid #363636; color: #f5f5f5;
+}
+.story-choose__btn--sec:hover { background: #363636; }
+
+/* Camera */
+.story-camera {
+  position: relative; background: #000;
+  width: 100%; aspect-ratio: 9/16; max-height: 520px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.story-camera__video {
+  width: 100%; height: 100%; object-fit: cover;
+  transform: scaleX(-1);
+}
+.story-camera__controls {
+  position: absolute; bottom: 24px;
+  left: 0; right: 0; display: flex; justify-content: center;
+}
+.story-shutter {
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 4px solid white; background: rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.15s;
+}
+.story-shutter:active { transform: scale(0.92); }
+.story-shutter__inner {
+  width: 50px; height: 50px; border-radius: 50%; background: white;
+}
+
+/* Preview */
+.story-preview {
+  width: 100%; aspect-ratio: 9/16; max-height: 520px;
+  background: #000; position: relative; overflow: hidden;
+}
+.story-preview__media { width: 100%; height: 100%; position: relative; }
+.story-preview__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-preview__gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+}
+.story-preview__user {
+  position: absolute; top: 16px; left: 16px;
+  display: flex; align-items: center; gap: 8px;
+  color: white; font-size: 14px; font-weight: 600;
+}
+.story-preview__avatar {
+  width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+  border: 2px solid white; background: #555;
+}
+.story-preview__avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.story-error { color: #ff3040; font-size: 13px; padding: 8px 0; }

@@ -1,0 +1,206 @@
+/* ── Explore Page ─────────────────────────────── */
+.explore-page {
+  max-width: 935px;
+  width: 100%;
+  padding: 24px 16px 60px;
+  margin: 0 auto;
+}
+
+/* Search */
+.explore-search-wrap {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.explore-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: border-color 0.2s;
+}
+.explore-search-bar:focus-within {
+  border-color: var(--border-light);
+}
+.explore-search-bar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+.explore-search-bar input::placeholder { color: var(--text-muted); }
+.explore-search-bar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* Dropdown */
+.explore-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 100;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: dropDown 0.15s ease;
+}
+@keyframes dropDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.search-user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.15s;
+}
+.search-user-row:hover { background: var(--bg-elevated); }
+
+.search-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+}
+.search-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.search-username { font-size: 14px; font-weight: 600; }
+.search-fullname { font-size: 13px; color: var(--text-muted); margin-top: 1px; }
+
+/* Section label */
+.explore-section-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+/* Masonry Grid */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.explore-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--bg-elevated);
+}
+.explore-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.explore-item:hover .explore-img {
+  transform: scale(1.07);
+}
+
+.explore-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  animation: fadeIn 0.18s ease;
+}
+
+/* Skeleton */
+.explore-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+.explore-sk-item {
+  background: var(--bg-elevated);
+  animation: shimmer 1.4s infinite;
+}
+
+/* Empty */
+.explore-empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--text-muted);
+}
+.explore-empty p { font-size: 15px; margin-top: 12px; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-color: var(--bg-elevated); }
+  50%  { background-color: #333; }
+  100% { background-color: var(--bg-elevated); }
+}
+
+/* ── Video badge ──────────────────────────────── */
+.explore-video-badge {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: rgba(0,0,0,0.65);
+  border-radius: 6px;
+  padding: 4px 7px;
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Filter tabs row ──────────────────────────── */
+.explore-filter-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.explore-filter-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.explore-filter-btn:hover, .explore-filter-btn--active {
+  background: var(--accent-purple);
+  border-color: var(--accent-purple);
+  color: white;
+}
+
+/* ── Ensure items have min-height ─────────────── */
+.explore-item { min-height: 180px; }
