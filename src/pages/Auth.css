@@ -261,6 +261,42 @@
   border-radius: 10px;
 }
 
+.auth-success-msg {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.25);
+  color: #34d399;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: successPulse 2s infinite alternate;
+}
+
+@keyframes successPulse {
+  0% { box-shadow: 0 0 4px rgba(16,185,129,0.2); }
+  100% { box-shadow: 0 0 12px rgba(16,185,129,0.4); }
+}
+
+.auth-creator-name {
+  background: linear-gradient(90deg, #00f2fe 0%, #4facfe 33%, #ec4899 66%, #00f2fe 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  animation: glowShift 4s linear infinite;
+  display: inline-block;
+  text-shadow: 0 0 15px rgba(0,242,254,0.15);
+}
+
+@keyframes glowShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
 .auth-submit-btn {
   width: 100%;
   padding: 14px;

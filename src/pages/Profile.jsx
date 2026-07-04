@@ -33,7 +33,7 @@ const Profile = () => {
   const [selectedHighlight, setSelectedHighlight] = useState(null);
   const [showAvatarView, setShowAvatarView] = useState(false);
 
-  const isMe = currentUser?._id === id;
+  const isMe = !!(currentUser && currentUser._id && id && currentUser._id.toString() === id.toString());
 
   useEffect(() => { fetchProfile(); }, [id]);
 
@@ -116,7 +116,7 @@ const Profile = () => {
         </div>
         <div className="pm-top-actions">
           {isMe && <Plus size={24} className="pm-icon" onClick={() => window.dispatchEvent(new CustomEvent('pixora:openCreate'))} />}
-          <Settings size={24} className="pm-icon" onClick={() => setShowSettings(true)} style={{ cursor: 'pointer' }} />
+          {isMe && <Settings size={24} className="pm-icon" onClick={() => setShowSettings(true)} style={{ cursor: 'pointer' }} />}
         </div>
       </div>
 
@@ -281,24 +281,20 @@ const Profile = () => {
 
       {showEdit && <EditProfileModal user={displayUser} onClose={() => { setShowEdit(false); fetchProfile(); }} />}
       
-      {showSettings && (
+      {showSettings && isMe && (
         <div className="sv-overlay" style={{ zIndex: 9999, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setShowSettings(false)}>
            <div style={{ background: '#262626', width: 300, padding: 20, borderRadius: 12, color: 'white' }} onClick={e => e.stopPropagation()}>
              <h3 style={{ marginTop: 0, borderBottom: '1px solid #444', paddingBottom: 10 }}>Settings</h3>
              
-             {isMe && (
-               <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '20px 0', cursor: 'pointer' }}>
-                  <span>Private Account</span>
-                  <input type="checkbox" checked={displayUser.isPrivate} onChange={async () => {
-                    try {
-                      await axios.put('/api/users/privacy/toggle', {}, { withCredentials: true });
-                      fetchProfile();
-                    } catch (err) {}
-                  }} style={{ width: 18, height: 18 }} />
-               </label>
-             )}
-             
-             {!isMe && <p style={{ color: '#aaa', fontSize: 13 }}>No settings available for this user.</p>}
+             <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '20px 0', cursor: 'pointer' }}>
+                <span>Private Account</span>
+                <input type="checkbox" checked={displayUser.isPrivate} onChange={async () => {
+                  try {
+                    await axios.put('/api/users/privacy/toggle', {}, { withCredentials: true });
+                    fetchProfile();
+                  } catch (err) {}
+                }} style={{ width: 18, height: 18 }} />
+             </label>
              
              <button className="pi-btn-blue" style={{ width: '100%', marginTop: 10 }} onClick={() => setShowSettings(false)}>Close</button>
            </div>

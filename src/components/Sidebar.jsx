@@ -8,6 +8,21 @@ import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Sidebar.css';
 
+const InstagramDirectIcon = ({ size = 26, strokeWidth = 2, active = false }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill={active ? "currentColor" : "none"}
+    stroke="currentColor"
+    strokeWidth={active ? "0.5" : strokeWidth}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M22.02 3.19a1.72 1.72 0 0 0-1.85-.3l-16.7 8.04a1.74 1.74 0 0 0-.1 3.2l5.3 2.14 2.15 5.3a1.72 1.72 0 0 0 1.6 1.1h.1a1.73 1.73 0 0 0 1.5-1.12l8.03-16.7a1.73 1.73 0 0 0-.03-1.66Zm-12.7 13.9-3.8-1.53 12.35-5.95Zm4.87 3.8-1.54-3.83 5.96-12.35Z" />
+  </svg>
+);
+
 const Sidebar = ({ onThemeToggle, isDark, onSearchOpen }) => {
   const { currentUser, logout } = useAuth();
   const location = useLocation();
@@ -37,7 +52,7 @@ const Sidebar = ({ onThemeToggle, isDark, onSearchOpen }) => {
     { name: 'Home',          icon: Home,          path: '/' },
     { name: 'Search',        icon: Search,        path: null,           action: onSearchOpen },
     { name: 'Reels',         icon: Film,          path: '/reels' },
-    { name: 'Messages',      icon: MessageCircle, path: '/messages',      badge: unreadMsg },
+    { name: 'Messages',      icon: InstagramDirectIcon, path: '/messages', badge: unreadMsg },
     { name: 'Notifications', icon: Heart,         path: '/notifications',  badge: unreadNotif },
     { name: 'Create',        icon: PlusSquare,    path: '/create' },
   ];
@@ -78,7 +93,7 @@ const Sidebar = ({ onThemeToggle, isDark, onSearchOpen }) => {
                 className={`nav-item ${isActive(item.path) ? 'active' : ''}`}
               >
                 <span className="nav-icon">
-                  <item.icon size={26} strokeWidth={isActive(item.path) ? 2.5 : 2} />
+                  <item.icon size={26} strokeWidth={isActive(item.path) ? 2.5 : 2} active={isActive(item.path)} />
                   {item.badge && (
                     <span className="nav-badge">{item.badge}</span>
                   )}

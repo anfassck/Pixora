@@ -6,15 +6,18 @@ import PostDetailModal from '../components/PostDetailModal';
 import './Explore.css';
 
 const Explore = () => {
-  const [posts,       setPosts]       = useState([]);
-  const [filtered,    setFiltered]    = useState([]);
-  const [loading,     setLoading]     = useState(true);
-  const [query,       setQuery]       = useState('');
-  const [users,       setUsers]       = useState([]);
-  const [userResults, setUserResults] = useState([]);
-  const [showDropdown,setShowDropdown]= useState(false);
-  const [hoveredPost, setHoveredPost] = useState(null);
-  const [detailPost,  setDetailPost]  = useState(null);
+  const [trendingPosts, setTrendingPosts] = useState([]);
+  const [searchPosts,   setSearchPosts]   = useState([]);
+  const [filtered,      setFiltered]      = useState([]);
+  const [filterType,    setFilterType]    = useState('all'); // 'all', 'posts', 'reels'
+  const [loading,       setLoading]       = useState(true);
+  const [searching,     setSearching]     = useState(false);
+  const [query,         setQuery]         = useState('');
+  const [users,         setUsers]         = useState([]);
+  const [userResults,   setUserResults]   = useState([]);
+  const [showDropdown,  setShowDropdown]  = useState(false);
+  const [hoveredPost,   setHoveredPost]   = useState(null);
+  const [detailPost,    setDetailPost]    = useState(null);
   const debounceRef = useRef();
 
   useEffect(() => {
@@ -22,30 +25,50 @@ const Explore = () => {
       axios.get('/api/posts/explore').catch(() => ({ data: [] })),
       axios.get('/api/users/suggestions/list').catch(() => ({ data: [] })),
     ]).then(([postsRes, usersRes]) => {
-      setPosts(postsRes.data);
-      setFiltered(postsRes.data);
+      setTrendingPosts(postsRes.data);
       setUsers(usersRes.data);
     }).finally(() => setLoading(false));
   }, []);
 
-  /* Live search */
+  /* Live search from backend */
   useEffect(() => {
     clearTimeout(debounceRef.current);
     if (!query.trim()) {
-      setFiltered(posts); setUserResults([]); setShowDropdown(false); return;
+      setSearchPosts([]);
+      setUserResults([]);
+      setShowDropdown(false);
+      setSearching(false);
+      return;
     }
-    debounceRef.current = setTimeout(() => {
-      const q = query.toLowerCase();
-      setFiltered(posts.filter(p =>
-        p.caption?.toLowerCase().includes(q) || p.user?.username?.toLowerCase().includes(q)
-      ));
-      const matched = users.filter(u =>
-        u.username?.toLowerCase().includes(q) || u.fullName?.toLowerCase().includes(q)
-      );
-      setUserResults(matched);
-      setShowDropdown(matched.length > 0);
-    }, 250);
-  }, [query, posts, users]);
+    setSearching(true);
+    debounceRef.current = setTimeout(async () => {
+      try {
+        const [postsRes, usersRes] = await Promise.all([
+          axios.get(`/api/posts/search/query?q=${encodeURIComponent(query)}`).catch(() => ({ data: [] })),
+          axios.get(`/api/users/search/query?q=${encodeURIComponent(query)}`).catch(() => ({ data: [] }))
+        ]);
+        setSearchPosts(postsRes.data || []);
+        setUserResults(usersRes.data || []);
+        setShowDropdown((usersRes.data || []).length > 0);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setSearching(false);
+      }
+    }, 350);
+  }, [query]);
+
+  /* Reactive tab filtering */
+  useEffect(() => {
+    const source = query.trim() ? searchPosts : trendingPosts;
+    if (filterType === 'posts') {
+      setFiltered(source.filter(p => p.mediaType === 'image' || !p.videoUrl));
+    } else if (filterType === 'reels') {
+      setFiltered(source.filter(p => p.mediaType === 'video' || !!p.videoUrl));
+    } else {
+      setFiltered(source);
+    }
+  }, [filterType, query, trendingPosts, searchPosts]);
 
   /* 3-column masonry */
   const cols = [[], [], []];
@@ -141,16 +164,23 @@ const Explore = () => {
           {query ? `Results for "${query}"` : '✨ Trending'}
         </span>
         <div style={{ display: 'flex', gap: 8 }}>
-          {/* All */}
           <button
-            className={`explore-filter-btn ${!query ? '' : ''}`}
-            onClick={() => { setQuery(''); }}
+            className={`explore-filter-btn ${filterType === 'all' ? 'explore-filter-btn--active' : ''}`}
+            onClick={() => setFilterType('all')}
           >All</button>
+          <button
+            className={`explore-filter-btn ${filterType === 'posts' ? 'explore-filter-btn--active' : ''}`}
+            onClick={() => setFilterType('posts')}
+          >Posts</button>
+          <button
+            className={`explore-filter-btn ${filterType === 'reels' ? 'explore-filter-btn--active' : ''}`}
+            onClick={() => setFilterType('reels')}
+          >Reels</button>
         </div>
       </div>
 
       {/* Grid */}
-      {loading ? (
+      {loading || searching ? (
         <div className="explore-skeleton-grid">
           {Array.from({ length: 9 }).map((_, i) => (
             <div key={i} className="explore-sk-item" style={{ height: [180, 240, 200, 260, 190, 210, 250, 170, 230][i] }} />

@@ -8,6 +8,7 @@ const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({ login: '', email: '', username: '', fullName: '', password: '' });
   const [error,    setError]    = useState('');
+  const [success,  setSuccess]  = useState('');
   const [loading,  setLoading]  = useState(false);
   const [showPwd,  setShowPwd]  = useState(false);
   const { login, register } = useAuth();
@@ -18,6 +19,7 @@ const Auth = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccess('');
 
     // Strict email validation
     if (isLogin) {
@@ -38,7 +40,7 @@ const Auth = () => {
       } else {
         await register({ email: formData.email, username: formData.username, fullName: formData.fullName, password: formData.password });
         setIsLogin(true);
-        setError('Account created successfully! Please log in with your new account.');
+        setSuccess('🎉 Account created successfully! Please log in with your new account.');
         setFormData(f => ({ ...f, password: '' })); // clear password
       }
     } catch (err) {
@@ -89,10 +91,10 @@ const Auth = () => {
           </div>
 
           <div className="auth-tabs">
-            <button className={`auth-tab ${isLogin ? 'auth-tab--active' : ''}`} onClick={() => { setIsLogin(true); setError(''); }}>
+            <button className={`auth-tab ${isLogin ? 'auth-tab--active' : ''}`} onClick={() => { setIsLogin(true); setError(''); setSuccess(''); }}>
               Log in
             </button>
-            <button className={`auth-tab ${!isLogin ? 'auth-tab--active' : ''}`} onClick={() => { setIsLogin(false); setError(''); }}>
+            <button className={`auth-tab ${!isLogin ? 'auth-tab--active' : ''}`} onClick={() => { setIsLogin(false); setError(''); setSuccess(''); }}>
               Sign up
             </button>
           </div>
@@ -184,6 +186,12 @@ const Auth = () => {
               </div>
             )}
 
+            {success && (
+              <div className="auth-success-msg">
+                <span>{success}</span>
+              </div>
+            )}
+
             <button className="auth-submit-btn" type="submit" disabled={loading}>
               {loading
                 ? <span className="auth-spinner" />
@@ -195,20 +203,14 @@ const Auth = () => {
 
           <div className="auth-switch-row">
             {isLogin ? "Don't have an account?" : "Already have an account?"}{' '}
-            <button className="auth-switch-link" onClick={() => { setIsLogin(!isLogin); setError(''); }}>
+            <button className="auth-switch-link" onClick={() => { setIsLogin(!isLogin); setError(''); setSuccess(''); }}>
               {isLogin ? 'Sign up' : 'Log in'}
             </button>
           </div>
 
           <div className="auth-footer" style={{ marginTop: 32 }}>
-            <span style={{ opacity: 0.6 }}>© 2025 Pixora · </span>
-            <span style={{ 
-              background: 'linear-gradient(90deg, #00f2fe 0%, #4facfe 50%, #f093fb 100%)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              fontWeight: 900,
-              letterSpacing: '0.5px'
-            }}>Created by Muhammed Anfas</span>
+            <span style={{ opacity: 0.6 }}>© 2026 Pixora · </span>
+            <span className="auth-creator-name">Created by Muhammed Anfas</span>
           </div>
         </div>
       </div>

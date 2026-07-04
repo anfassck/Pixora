@@ -86,11 +86,54 @@
   background: #ff453a;
 }
 
+.call-btn.accept-call {
+  background: #34c759;
+  color: white;
+}
+
+.call-btn.accept-call:hover {
+  background: #30d158;
+}
+
+.pulsating-ring {
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  animation: whitePulse 1.8s infinite;
+}
+
+@keyframes whitePulse {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+  100% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.media-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 59, 48, 0.15);
+  border: 1px solid rgba(255, 59, 48, 0.3);
+  color: #ff453a;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-top: 8px;
+}
+
 /* Video Call specific */
 .video-call .call-video-bg {
   position: absolute;
   inset: 0;
   background: #000;
+  z-index: 1;
 }
 
 .call-video-self {
@@ -100,9 +143,11 @@
   width: 100px;
   height: 150px;
   background: #222;
-  border-radius: 8px;
-  z-index: 2;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255,255,255,0.25);
+  z-index: 20;
   object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
 .call-video-remote {
@@ -112,9 +157,26 @@
   align-items: center;
   justify-content: center;
   background: #111;
+  position: relative;
 }
 
-.remote-placeholder {
-  color: #444;
-  font-size: 14px;
+.call-video-remote-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
+
+.call-remote-name-tag {
+  position: absolute;
+  bottom: 120px;
+  left: 20px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+

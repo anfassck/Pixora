@@ -11,11 +11,11 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://localhost:7500',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       },
       '/uploads': {
-        target: 'http://localhost:7500',
+        target: 'http://localhost:9000',
         changeOrigin: true,
       }
     }

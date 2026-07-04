@@ -185,21 +185,27 @@
   margin-bottom: 12px;
 }
 .explore-filter-btn {
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 20px;
   border: 1px solid var(--border-color);
   background: var(--bg-elevated);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s;
+  transition: all 0.2s ease;
 }
-.explore-filter-btn:hover, .explore-filter-btn--active {
+.explore-filter-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+}
+.explore-filter-btn--active, .explore-filter-btn--active:hover {
   background: var(--accent-purple);
   border-color: var(--accent-purple);
   color: white;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.35);
 }
 
 /* ── Ensure items have min-height ─────────────── */
